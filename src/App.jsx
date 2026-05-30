@@ -8,7 +8,7 @@ function App() {
   const skills = useSelector(selectSkills);
   const experience = useSelector(selectExperience);
   const projects = useSelector(selectProjects);
-  const resumeURL = `${import.meta.env.BASE_URL}resume.pdf`;
+  const resumeURL = `${import.meta.env.BASE_URL}resume.pdf?v=2026-05-30`;
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
