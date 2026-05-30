@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #161618;
+  --bg-card: #222225;
+  --text-primary: #F3F4F6;
+  --text-secondary: #A1A1AA;
+  --border-color: rgba(196, 169, 130, 0.15);
+  --accent-primary: #5B7C99;
+  --accent-secondary: #C4A982;
+  --shadow-dark: 0 4px 20px rgba(91, 124, 153, 0.1);
+  --shadow-light: 0 4px 12px rgba(91, 124, 153, 0.05);
+}
+
+/* Layout utilities */
+.site-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.nav-links a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-weight: 600;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+body, p, span, a, li {
+  font-family: 'Inter', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+code,
+pre,
+[data-code] {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+/* Slight typographic tuning */
+h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.05; color: var(--text-primary); }
+h2 { font-size: clamp(1.25rem, 3.5vw, 1.5rem); color: var(--text-primary); }
+h3 { color: var(--text-primary); }
+h4 { color: var(--text-primary); }
+p { font-size: 16px; color: var(--text-primary); }
+
+/* Bento card scroll animations */
+.bento-card {
+  opacity: 0;
+  transform: translateY(12px);
+  will-change: transform, opacity;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.3s ease-in-out;
+}
+.bento-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: var(--shadow-light);
+}
+.bento-card:hover {
+  box-shadow: 0 4px 20px rgba(91, 124, 153, 0.1);
+  border-color: rgba(91, 124, 153, 0.4);
+}
+.bento-card, .bento-card.in-view {
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 420ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card, .bento-card.in-view, .section-heading, .section-heading.in-view, .hero-heading, .hero-heading.in-view, .hero-photo, .hero-photo.in-view {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.section-heading,
+.hero-heading {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 420ms ease;
+  color: var(--text-primary);
+}
+
+.section-heading.in-view,
+.hero-heading.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-photo {
+  width: 100%;
+  display: block;
+  opacity: 0;
+  transition: transform 320ms ease, opacity 320ms ease, box-shadow 320ms ease, border-color 320ms ease;
+  transform: translateY(20px) scale(0.98);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+}
+
+.hero-photo.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  box-shadow: 0 8px 32px rgba(91, 124, 153, 0.12);
+}
+
+.hero-photo:hover {
+  transform: translateY(0) scale(1.01);
+  border-color: rgba(91, 124, 153, 0.3);
+  box-shadow: 0 12px 40px rgba(91, 124, 153, 0.15);
+}
+
+.icon-scale {
+  transition: transform 220ms ease, color 220ms ease;
+  color: var(--accent-primary);
+}
+
+.icon-scale:hover {
+  transform: scale(1.08);
+  color: var(--accent-secondary);
+}
+
+/* Executive Architect overrides for existing inline-styled React components */
+#root,
+#root > div {
+  min-height: 100vh;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+nav,
+footer {
+  background-color: rgba(22, 22, 24, 0.95) !important;
+  border-color: var(--border-color) !important;
+}
+
+nav a,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.bento-card h3,
+.bento-card h4 {
+  color: var(--text-primary) !important;
+}
+
+p,
+li,
+section p,
+footer p,
+.bento-card p,
+.bento-card li,
+.bento-card span {
+  color: var(--text-secondary) !important;
+}
+
+nav a,
+main a,
+footer a,
+button {
+  transition: all 0.3s ease-in-out !important;
+  border-radius: 8px !important;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--accent-primary) !important;
+}
+
+a[href^="mailto:"] {
+  background-color: var(--accent-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--accent-primary) !important;
+}
+
+a[href^="mailto:"]:hover {
+  background-color: rgba(91, 124, 153, 0.16) !important;
+  border-color: rgba(196, 169, 130, 0.45) !important;
+  box-shadow: 0 4px 20px rgba(91, 124, 153, 0.15) !important;
+}
+
+a[href*="/resume"],
+a[href*="github.com"] {
+  background-color: transparent !important;
+  color: var(--accent-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+a[href*="/resume"]:hover,
+a[href*="github.com"]:hover,
+footer a:hover {
+  background-color: rgba(196, 169, 130, 0.1) !important;
+  border-color: var(--accent-secondary) !important;
+  color: var(--accent-secondary) !important;
+  box-shadow: 0 4px 20px rgba(91, 124, 153, 0.1) !important;
+}
+
+.bento-card {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transform: translateY(0) !important;
+  transition: all 0.3s ease-in-out !important;
+}
+
+.bento-card.in-view {
+  transform: translateY(0) !important;
+}
+
+.bento-card:hover {
+  box-shadow: 0 4px 20px rgba(91, 124, 153, 0.1) !important;
+  border-color: rgba(91, 124, 153, 0.4) !important;
+  transform: translateY(0) !important;
+}
+
+#about .bento-card:nth-child(n + 2) {
+  border-color: rgba(196, 169, 130, 0.28) !important;
+}
+
+#about .bento-card:nth-child(n + 2):hover {
+  border-color: rgba(196, 169, 130, 0.48) !important;
+  box-shadow: 0 4px 20px rgba(196, 169, 130, 0.1) !important;
+}
+
+main > section:first-child > div > div:last-child {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 8px 32px rgba(91, 124, 153, 0.12) !important;
+}
+
+.bento-card ul div {
+  background-color: var(--accent-primary) !important;
+}
+
+.bento-card a,
+.bento-card a span {
+  color: var(--accent-secondary) !important;
+}
+
+.bento-card a:hover,
+.bento-card a:hover span {
+  color: var(--text-primary) !important;
+}
+
+.bento-card > div:last-child span {
+  color: var(--text-primary) !important;
+  background-color: rgba(91, 124, 153, 0.16) !important;
+  border-color: rgba(196, 169, 130, 0.22) !important;
+}
+
+.icon-scale,
+.icon-scale *,
+svg.icon-scale,
+.bento-card svg {
+  color: var(--accent-primary) !important;
+  stroke: var(--accent-primary) !important;
+}
+
+#about .bento-card:nth-child(n + 2) .icon-scale,
+#about .bento-card:nth-child(n + 2) .icon-scale *,
+#about .bento-card:nth-child(n + 2) svg {
+  color: var(--accent-secondary) !important;
+  stroke: var(--accent-secondary) !important;
+}
