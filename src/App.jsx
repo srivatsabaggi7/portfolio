@@ -105,7 +105,7 @@ function App() {
               <span className="pulse-dot" />
               AI/ML engineer turning complex systems into usable products
             </div>
-            <h1>Hi, I’m Srivatsa. I build AI products that feel clear, useful, and production-ready.</h1>
+            <h1>I build AI products that feel clear, useful, and production-ready.</h1>
             <p>
               I work across agentic AI, MERN dashboards, model-serving APIs, and Azure-backed MLOps so teams can move
               from a promising idea to something people can actually trust and use.
