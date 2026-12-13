@@ -13,7 +13,7 @@ const initialState = {
   coreSkills: [
     {
       label: 'AI & Agents',
-      items: ['Agentic Workflows', 'LangChain', 'Claude / Gemini / Groq', 'Azure OpenAI', 'Prophet & LSTM', 'Scikit-learn'],
+      items: ['Agentic Workflows', 'LangGraph & LangChain', 'Claude / Gemini / Groq', 'Azure OpenAI', 'Qdrant', 'Prophet & LSTM', 'Scikit-learn'],
     },
     {
       label: 'Backend & Web',
@@ -21,7 +21,7 @@ const initialState = {
     },
     {
       label: 'Cloud & Data',
-      items: ['Azure AI Studio', 'Azure Data Factory', 'Databricks', 'Docker', 'SQL & DuckDB', 'MongoDB'],
+      items: ['Azure AI Studio', 'Azure Data Factory', 'Databricks', 'Docker', 'SQL, PostgreSQL & DuckDB', 'MongoDB'],
     },
   ],
   principles: [
@@ -30,23 +30,23 @@ const initialState = {
       title: 'Decoupled multi-agent reasoning',
       summary:
         'Single-prompt LLM calls fail quietly when forecasting, risk, and business rules collide. I split workflows into focused agents with explicit inputs and outputs so each step can be inspected on its own.',
-      examples: 'INVISTA 5-agent engine, Cogniscan tool router, Mphasis semantic mapping',
-      stack: ['Agentic workflows', 'LangChain', 'Claude & Gemini APIs', 'Groq Llama-3', 'Azure OpenAI'],
+      examples: 'SLM Underwriting Triage, INVISTA 5-agent engine, Cogniscan tool router',
+      stack: ['Agentic workflows', 'LangGraph & LangChain', 'Claude & Gemini APIs', 'Groq Llama-3', 'Azure OpenAI'],
     },
     {
       id: 'guardrails',
       title: 'Self-healing validation loops',
       summary:
         'Probabilistic models need deterministic boundaries. I pair LLM generation with multi-iteration syntax checks, mathematical solvers, OAuth2 state guards, and human sign-off before execution.',
-      examples: 'Mphasis fault-tolerant codegen, INVISTA HITL approvals, AI Email Responder',
-      stack: ['Self-validation loops', 'Human-in-the-loop review', 'Cloud SQL validation', 'OAuth2 state checks'],
+      examples: 'SLM Underwriting Triage validators, Mphasis fault-tolerant codegen, INVISTA HITL approvals',
+      stack: ['Self-validation loops', 'Human-in-the-loop review', 'PostgreSQL checkpoints', 'OAuth2 state checks'],
     },
     {
       id: 'serving',
       title: 'Models wired into real products',
       summary:
         'A model stuck in a notebook does not help anyone make a decision. I wrap Python ML and LLM services in FastAPI or Node APIs and connect them to responsive React dashboards.',
-      examples: 'Clara Soft Tech career service, AI Interview Assistant, INVISTA dashboard',
+      examples: 'Underwriter Workbench (SSE + React), INVISTA dashboard, AI Interview Assistant',
       stack: ['FastAPI', 'React', 'Node.js & Express', 'Redux Toolkit', 'MongoDB', 'Streamlit'],
     },
     {
@@ -59,6 +59,53 @@ const initialState = {
     },
   ],
   projects: [
+    {
+      id: 'slm-underwriting-triage',
+      category: 'Agentic AI',
+      year: '2026',
+      name: 'SLM Underwriting Triage',
+      subtitle: 'Commercial property intake and triage engine',
+      repo: 'https://github.com/srivatsabaggi7/slm-underwriting-triage',
+      live: null,
+      challenge:
+        'Commercial property underwriters spend excessive time manually reading messy broker packets—emails, ACORD forms, schedules of values, and loss runs—just to determine whether a deal is worth quoting.',
+      architecture:
+        'A 4-stage LangGraph and FastAPI pipeline pairs Gemini SLMs (gemini-3.5-flash-lite with gemma-4-31b-it) and Qdrant hybrid search with deterministic Python validators, bounded 3-attempt retries, PostgreSQL checkpointing, and a split-screen React TypeScript workbench streaming live SSE telemetry.',
+      outcome:
+        'Automates first-pass intake, COPE risk extraction, and NAICS grounding while keeping TIV math, SHA-256 verification, and routing rules strictly deterministic with Human-in-the-Loop recovery.',
+      stack: ['LangGraph', 'FastAPI', 'Gemini & Gemma SLMs', 'Qdrant', 'React & TypeScript', 'PostgreSQL'],
+      visualizerType: 'underwriting',
+      pipelineStages: [
+        {
+          id: 'extract-rag',
+          name: 'Extraction + RAG',
+          role: 'SLM grounding & hybrid search',
+          detail:
+            'Uses gemini-3.5-flash-lite (with gemma-4-31b-it) and Qdrant hybrid search to extract COPE risk fields from broker packets and ground industry NAICS classifications.',
+        },
+        {
+          id: 'validate',
+          name: 'Bounded Retries',
+          role: 'Deterministic Python validators',
+          detail:
+            'Validates character density, cross-field TIV math, and exact source spans—retrying up to 3 times with structured error feedback before escalating.',
+        },
+        {
+          id: 'triage',
+          name: 'Rule-Based Triage',
+          role: 'Zero-LLM financial routing',
+          detail:
+            'Enforces underwriting math and appetite routing rules in plain Python code so probabilistic models never make unverified financial guesses.',
+        },
+        {
+          id: 'audit-hitl',
+          name: 'Audit & HITL Recovery',
+          role: 'SHA-256 + Postgres checkpoints',
+          detail:
+            'Verifies SHA-256 hashes and manual citations; failed extractions pause in PostgreSQL so underwriters can fix fields in a split-screen React UI and resume right at triage.',
+        },
+      ],
+    },
     {
       id: 'invista',
       category: 'Agentic AI',

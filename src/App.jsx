@@ -26,7 +26,7 @@ function App() {
   const certifications = useSelector(selectCertifications);
   const [selectedProjectId, setSelectedProjectId] = useState(projects[0]?.id ?? 'invista');
 
-  const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf?v=2026-12-09`;
+  const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf?v=2026-12-13`;
 
   const handleJumpToProject = (projectId) => {
     setSelectedProjectId(projectId);

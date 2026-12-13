@@ -6,38 +6,40 @@ import {
   ExternalLink,
   FolderGit2,
   MailCheck,
+  ShieldCheck,
   Timer,
 } from 'lucide-react';
 
-function InvistaVisualizer({ project }) {
-  const [selectedAgentId, setSelectedAgentId] = useState(project.agentFlow[0]?.id ?? 'forecast');
-  const activeAgent =
-    project.agentFlow.find((agent) => agent.id === selectedAgentId) ?? project.agentFlow[0];
+function PipelineModule({ items, icon: IconComponent, title, subtitle, badge, ariaLabel }) {
+  const [selectedId, setSelectedId] = useState(items[0]?.id ?? '');
+  const activeItem = items.find((item) => item.id === selectedId) ?? items[0];
+
+  if (!activeItem) return null;
 
   return (
     <div className="workbench-module">
       <div className="module-head">
         <div>
-          <h4>Five-stage agent pipeline</h4>
-          <p>Select an agent step to inspect its role in the reorder decision.</p>
+          <h4>{title}</h4>
+          <p>{subtitle}</p>
         </div>
-        <span className="module-badge">Human approval gate</span>
+        <span className="module-badge">{badge}</span>
       </div>
 
-      <div className="pipeline-grid" role="tablist" aria-label="INVISTA multi-agent pipeline">
-        {project.agentFlow.map((agent, idx) => {
-          const isActive = agent.id === activeAgent.id;
+      <div className="pipeline-grid" role="tablist" aria-label={ariaLabel}>
+        {items.map((item, idx) => {
+          const isActive = item.id === activeItem.id;
           return (
             <button
-              key={agent.id}
+              key={item.id}
               type="button"
               role="tab"
               aria-selected={isActive}
               className={`pipeline-step ${isActive ? 'is-active' : ''}`}
-              onClick={() => setSelectedAgentId(agent.id)}
+              onClick={() => setSelectedId(item.id)}
             >
               <span className="step-num">{idx + 1}</span>
-              <strong>{agent.name}</strong>
+              <strong>{item.name}</strong>
             </button>
           );
         })}
@@ -45,11 +47,11 @@ function InvistaVisualizer({ project }) {
 
       <div className="module-inspector">
         <div className="inspector-title">
-          <Bot size={16} aria-hidden="true" />
-          <strong>{activeAgent.name}</strong>
-          <span>{activeAgent.role}</span>
+          <IconComponent size={16} aria-hidden="true" />
+          <strong>{activeItem.name}</strong>
+          <span>{activeItem.role}</span>
         </div>
-        <p>{activeAgent.detail}</p>
+        <p>{activeItem.detail}</p>
       </div>
     </div>
   );
@@ -188,8 +190,28 @@ function SequenceModule({ items, icon: IconComponent, title, subtitle, badge }) 
 
 function ProjectVisualizer({ project }) {
   switch (project.visualizerType) {
+    case 'underwriting':
+      return (
+        <PipelineModule
+          items={project.pipelineStages}
+          icon={ShieldCheck}
+          title="Four-stage intake & triage pipeline"
+          subtitle="Select a stage to inspect how SLM grounding and Python rules stay separated."
+          badge="Live SSE + Postgres HITL"
+          ariaLabel="SLM Underwriting Triage 4-stage pipeline"
+        />
+      );
     case 'invista':
-      return <InvistaVisualizer project={project} />;
+      return (
+        <PipelineModule
+          items={project.agentFlow}
+          icon={Bot}
+          title="Five-stage agent pipeline"
+          subtitle="Select an agent step to inspect its role in the reorder decision."
+          badge="Human approval gate"
+          ariaLabel="INVISTA multi-agent pipeline"
+        />
+      );
     case 'benchmark':
       return <BenchmarkVisualizer project={project} />;
     case 'cogniscan':

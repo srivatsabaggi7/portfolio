@@ -112,7 +112,7 @@ export function Hero({ profile, coreSkills, projects, onSelectProject }) {
         <div className="briefing-block">
           <div className="briefing-head">
             <h2>Featured systems</h2>
-            <a href="#work">All 6 projects</a>
+            <a href="#work">All {projects.length} projects</a>
           </div>
           <div className="briefing-projects">
             {featured.map((project) => (
