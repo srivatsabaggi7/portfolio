@@ -13,7 +13,7 @@ const initialState = {
   coreSkills: [
     {
       label: 'AI & Agents',
-      items: ['Agentic Workflows', 'LangGraph & LangChain', 'Claude / Gemini / Groq', 'Azure OpenAI', 'Qdrant', 'Prophet & LSTM', 'Scikit-learn'],
+      items: ['Agentic Workflows', 'LangGraph & LangChain', 'TimesFM 3.0', 'Claude / Gemini / Groq', 'Azure OpenAI', 'Qdrant & pgvector', 'Prophet & LSTM', 'Scikit-learn'],
     },
     {
       label: 'Backend & Web',
@@ -30,7 +30,7 @@ const initialState = {
       title: 'Decoupled multi-agent reasoning',
       summary:
         'Single-prompt LLM calls fail quietly when forecasting, risk, and business rules collide. I split workflows into focused agents with explicit inputs and outputs so each step can be inspected on its own.',
-      examples: 'SLM Underwriting Triage, INVISTA 5-agent engine, Cogniscan tool router',
+      examples: 'StockPulse AI, SLM Underwriting Triage, INVISTA 5-agent engine',
       stack: ['Agentic workflows', 'LangGraph & LangChain', 'Claude & Gemini APIs', 'Groq Llama-3', 'Azure OpenAI'],
     },
     {
@@ -38,7 +38,7 @@ const initialState = {
       title: 'Self-healing validation loops',
       summary:
         'Probabilistic models need deterministic boundaries. I pair LLM generation with multi-iteration syntax checks, mathematical solvers, OAuth2 state guards, and human sign-off before execution.',
-      examples: 'SLM Underwriting Triage validators, Mphasis fault-tolerant codegen, INVISTA HITL approvals',
+      examples: 'StockPulse AI HITL gates, SLM Underwriting Triage validators, Mphasis fault-tolerant codegen',
       stack: ['Self-validation loops', 'Human-in-the-loop review', 'PostgreSQL checkpoints', 'OAuth2 state checks'],
     },
     {
@@ -46,7 +46,7 @@ const initialState = {
       title: 'Models wired into real products',
       summary:
         'A model stuck in a notebook does not help anyone make a decision. I wrap Python ML and LLM services in FastAPI or Node APIs and connect them to responsive React dashboards.',
-      examples: 'Underwriter Workbench (SSE + React), INVISTA dashboard, AI Interview Assistant',
+      examples: 'StockPulse AI Dispatch Terminal, Underwriter Workbench (SSE + React), INVISTA dashboard',
       stack: ['FastAPI', 'React', 'Node.js & Express', 'Redux Toolkit', 'MongoDB', 'Streamlit'],
     },
     {
@@ -59,6 +59,82 @@ const initialState = {
     },
   ],
   projects: [
+    {
+      id: 'stock-pulse-ai',
+      category: 'Agentic AI',
+      year: '2026',
+      name: 'StockPulse AI',
+      subtitle: 'Quick-commerce dark-store inventory intelligence & replenishment',
+      repo: 'https://github.com/srivatsabaggi7/stock-pulse-ai',
+      live: 'https://srivatsabaggi7.github.io/stock-pulse-ai/',
+      liveLabel: 'Open live preview',
+      challenge:
+        '10-minute delivery dark stores balance two costly failure modes—SLA-breaking stockouts and 24–72 hour perishable write-offs—while static moving averages miss live rain surges, match-night spikes, payday weekends, and flash promos.',
+      architecture:
+        'An 8-node LangGraph StateGraph and FastAPI backend pulls live Open-Meteo Bengaluru weather covariates, runs TimesFM 3.0 P10–P90 quantile forecasting (with a calibrated statistical fallback), recalls past incidents via PostgreSQL 17 pgvector HNSW search, solves shelf-life-capped Newsvendor EOQ math, and streams SSE traces to a React 19 + TypeScript + Plotly.js dispatch terminal.',
+      outcome:
+        'Auto-clears compliant replenishments across four Bengaluru dark stores (32 store-SKUs) while durably pausing purchase orders over ₹50,000 or 15% spoilage risk via interrupt()/Command(resume=...) for human approval—shipped with Docker Compose and an interactive GitHub Pages preview.',
+      stack: ['LangGraph', 'TimesFM 3.0', 'FastAPI', 'PostgreSQL + pgvector', 'React 19 & TypeScript', 'Plotly.js'],
+      visualizerType: 'stockpulse',
+      pipelineStages: [
+        {
+          id: 'supervisor-router',
+          name: 'Supervisor Router',
+          role: 'supervisor_router',
+          detail:
+            'Validates dark-store and SKU scope (BLR-KRM-01, BLR-IND-02, BLR-WFD-03, BLR-HSR-04), fetches live Open-Meteo weather covariates, and fans out batches via Send().',
+        },
+        {
+          id: 'anomaly-memory',
+          name: 'Anomaly & Memory',
+          role: 'anomaly_memory_detective',
+          detail:
+            'Detects velocity spikes using rolling Z-scores over hourly POS telemetry and recalls similar disruptions from incident_postmortems using pgvector cosine search.',
+        },
+        {
+          id: 'timesfm-forecaster',
+          name: 'TimesFM Forecaster',
+          role: 'timesfm_forecaster',
+          detail:
+            'Generates P10–P90 quantile demand cones conditioned on known dynamic covariates (rain, temperature, match nights, paydays, promos), backed by a statistical CPU fallback.',
+        },
+        {
+          id: 'perishability-optimizer',
+          name: 'Risk Optimizer',
+          role: 'perishability_risk_optimizer',
+          detail:
+            'Computes stochastic reorder points with rain-inflated vendor lead-time variance, Newsvendor critical fractiles, and shelf-life-capped Economic Order Quantities.',
+        },
+        {
+          id: 'decision-synthesizer',
+          name: 'Decision Synthesizer',
+          role: 'decision_synthesizer',
+          detail:
+            'Classifies every store-SKU into ORDER, WATCH, or HOLD with auditable reasoning and flags draft purchase orders exceeding policy risk thresholds.',
+        },
+        {
+          id: 'policy-gate',
+          name: 'Policy Gate Router',
+          role: 'policy_gate_router',
+          detail:
+            'Conditional edge that auto-clears compliant orders and escalates draft POs above ₹50,000 or 15% predicted spoilage risk to human review.',
+        },
+        {
+          id: 'hitl-approval',
+          name: 'HITL Approval Gate',
+          role: 'hitl_approval_gate',
+          detail:
+            'Suspends execution durably in PostgreSQL via langgraph.types.interrupt() and streams the escalated PO card to the operator approval drawer.',
+        },
+        {
+          id: 'commit-po',
+          name: 'Commit Orders',
+          role: 'commit_purchase_orders',
+          detail:
+            'Resumes via Command(resume=...), persists approved, edited, or rejected POs to PostgreSQL, updates stock-in-transit, and stores anomaly postmortem embeddings.',
+        },
+      ],
+    },
     {
       id: 'slm-underwriting-triage',
       category: 'Agentic AI',
@@ -163,6 +239,7 @@ const initialState = {
       subtitle: 'Fairness-first graph database benchmark suite',
       repo: 'https://github.com/srivatsabaggi7/BenchmarkDBA',
       live: 'https://srivatsabaggi7.github.io/BenchmarkDBA/',
+      liveLabel: 'Open live benchmark',
       challenge:
         'Database comparisons often pit unconstrained cloud clusters against small instances, making it hard to see how graph engines actually behave under equal limits.',
       architecture:

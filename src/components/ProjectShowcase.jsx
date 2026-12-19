@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  Activity,
   BarChart3,
   Bot,
   Cpu,
@@ -190,6 +191,17 @@ function SequenceModule({ items, icon: IconComponent, title, subtitle, badge }) 
 
 function ProjectVisualizer({ project }) {
   switch (project.visualizerType) {
+    case 'stockpulse':
+      return (
+        <PipelineModule
+          items={project.pipelineStages}
+          icon={Activity}
+          title="Eight-node LangGraph replenishment pipeline"
+          subtitle="Select a node to inspect how weather covariates, TimesFM 3.0 quantiles, and HITL gates interact."
+          badge="pgvector + durable HITL"
+          ariaLabel="StockPulse AI 8-node LangGraph pipeline"
+        />
+      );
     case 'underwriting':
       return (
         <PipelineModule
@@ -339,7 +351,7 @@ export function ProjectShowcase({ projects, archiveProjects, selectedId, onSelec
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span>Open live benchmark</span>
+                  <span>{activeProject.liveLabel ?? 'Open live demo'}</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               )}
